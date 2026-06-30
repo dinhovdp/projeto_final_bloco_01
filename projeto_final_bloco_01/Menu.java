@@ -1,8 +1,10 @@
 package projeto_final_bloco_01;
 
+import java.util.Optional;
 import java.util.Scanner;
 
-import projeto_final_bloco_01.util.Cores;
+import model.Produtos;
+import util.Cores;
 
 public class Menu {
 
@@ -13,7 +15,8 @@ public class Menu {
 	public static Scanner leia = new Scanner(System.in);
 	public static void main(String[] args) {
 				
-				
+	
+		
 				
 				
 		int opcao;
@@ -21,6 +24,9 @@ public class Menu {
 				//Criar dados de teste
 				//criarProdutoTeste();
 				
+		
+		
+		
 				while (true) {
 					
 					System.out.println(ANSI_BLACK_BACKGROUND);
@@ -40,16 +46,16 @@ public class Menu {
 					System.out.println("  Entre com a opção desejada:         	      		    ");
 					System.out.println("                            		                    ");
 
-					try {
-						opcao = leia.nextInt();
-						leia.nextLine();
+					//try {
+					//	opcao = leia.nextInt();
+					//	leia.nextLine();
 										
-						}catch(InputMismatchException e) {
-						opcao = -1;
-						System.out.println("Digite um número inteiro entre 0 e 5");
-						leia.nextLine();
+					//	}catch(InputMismatchException e) {
+					//	opcao = -1;
+					//	System.out.println("Digite um número inteiro entre 0 e 5");
+					//	leia.nextLine();
 						
-						}
+					//	}
 						
 					if (opcao == 0) {
 						System.out.println("\nObrigado Por utilizar nosso Sistema. Aproveite!");
@@ -68,7 +74,7 @@ public class Menu {
 							
 					case 2:
 							System.out.println("Listar todos os Produtos\n\n");
-							listarProduto();
+							listarTodas();
 							keyPress();
 							break;
 							
@@ -104,6 +110,11 @@ public class Menu {
 			
 
 
+		
+	}
+
+
+
 				public static void sobre() {
 				System.out.println("\n*********************************************************");
 				System.out.println("Projeto Desenvolvido por: Edson ");
@@ -134,17 +145,14 @@ public class Menu {
 			        String nome = leia.nextLine();
 
 			        System.out.println("Digite o valor do produto:");
-			        float valor = leia.nextFloat();
+			        float preco = leia.nextFloat();
 			        leia.nextLine();
 
 			        // Produtos novoProduto = new Produtos(produtoID, nomeProduto, valor);
 			        // produtoController.cadastrar(novoProduto);
+			       	
 			    
-			    	
-			    
-			    System.out.println("Digite o Valor do Produto: ");
-			   	float valor = leia.nextFloat();
-			   	
+			  
 			   	
 			    }			 	     
 		    
@@ -185,26 +193,26 @@ public class Menu {
 			    	public static void atualizarProduto() {
 
 			    		System.out.println("Digite o número da conta: ");
-			    		int id = leia.nextInt();
+			    		int produtoID = leia.nextInt();
 			    		leia.nextLine();
 
-			    		Optional<Produtos> produto = produtoController.buscarNaCollection(id);
+			    		Optional<Produtos> produto = produtoController.buscarNaCollection(produtoID);
 
 			    		if(produto.isPresent()) {
 
 			    			//Obtem os dados atuais da conta
-			    			int id = produto.get().getID();
-			    			String produto = produto.get().getProduto();
-			    			float valor = produto.get().getValor();
+			    			int produtoID = produto.get().getProdutoID();
+			    			String nomeProduto = produto.get().getProduto();
+			    			float preco = produto.get().getPreco();
 			    			
 			    //**********************************************************************************			
 			    			// Atualiza a ID ou mantém o valor atual
 			    			System.out.printf("ID atual: %d%nDigite o número do novo ID"
-			    					+ "(Pressione ENTER para manter o valor atual)", id);
+			    					+ "(Pressione ENTER para manter o valor atual)", produtoID);
 			    			String entrada = leia.nextLine();
 			    			
 			    			// if ternario é o " ? "			Integer converte pra inteiro
-			    			id = entrada.isEmpty() ? id : Integer.parseInt(entrada);
+			    			produtoID = entrada.isEmpty() ? produtoID : Integer.parseInt(entrada);
 			    			
 			    			
 			    //**********************************************************************************			
@@ -220,10 +228,10 @@ public class Menu {
 			    			
 			    			// Atualiza o valor ou mantém o valor atual
 			    			System.out.printf("Valor atual do Produto: %.2f"
-			    			+ "%nDigite o novo valor (Pressione ENTER para manter o valor atual)", valor);
+			    			+ "%nDigite o novo valor (Pressione ENTER para manter o valor atual)", preco);
 			    			entrada = leia.nextLine();
 			    										//converte pra float       //converte para virgula
-			    			valor = entrada.isEmpty() ? valor : Float.parseFloat(entrada.replace(",","."));
+			    			preco = entrada.isEmpty() ? preco : Float.parseFloat(entrada.replace(",","."));
 			    			
 			    				    			
 			    	
