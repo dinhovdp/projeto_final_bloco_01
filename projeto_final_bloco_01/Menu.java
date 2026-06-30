@@ -1,5 +1,6 @@
 package projeto_final_bloco_01;
 
+import java.util.InputMismatchException;
 import java.util.Optional;
 import java.util.Scanner;
 
@@ -48,16 +49,16 @@ public class Menu {
 					System.out.println("  Entre com a opção desejada:         	      		    ");
 					System.out.println("                            		                    ");
 
-					//try {
-					//	opcao = leia.nextInt();
-					//	leia.nextLine();
+					try {
+						opcao = leia.nextInt();
+						leia.nextLine();
 										
-					//	}catch(InputMismatchException e) {
-					//	opcao = -1;
-					//	System.out.println("Digite um número inteiro entre 0 e 5");
-					//	leia.nextLine();
+						}catch(InputMismatchException e) {
+						opcao = -1;
+						System.out.println("Digite um número inteiro entre 0 e 5");
+						leia.nextLine();
 						
-					//	}
+						}
 						
 					if (opcao == 0) {
 						System.out.println("\nObrigado Por utilizar nosso Sistema. Aproveite!");
@@ -111,25 +112,13 @@ public class Menu {
 			}
 			
 
-
-		
 	
-
-
-
-				private static void listarTodos() {
+		
+	private static void listarTodos() {
 		// TODO Auto-generated method stub
 		
 	}
-
-
-
-
-
-
-
-
-				public static void sobre() {
+		public static void sobre() {
 				System.out.println("\n*********************************************************");
 				System.out.println("Projeto Desenvolvido por: Edson ");
 				System.out.println("Generation Brasil - dinhovdp@gmail.com");
@@ -190,18 +179,18 @@ public class Menu {
 
 			    if (produto.isPresent()) {
 
-			        System.out.printf(
-			            "\nTem certeza que deseja excluir o produto de ID %d (S/N)? ",
-			            produtoID);
+			    	System.out.printf(
+			    		    "\nTem certeza que deseja excluir o produto de ID %d (S/N)? ",
+			    		    produtoID);
 
-			    		if (confirmacao.equalsIgnoreCase("S"))
-			                Controller.deletarProduto(produtoID);
-			            else
-			                System.out.println("\nOperação cancelada!");
+			    		String confirmacao = leia.nextLine();
 
-			    		}else {
-			    			System.out.printf("\nO produto de ID %d não foi encontrado!", produtoID);
-			    	}
+			    		if (confirmacao.equalsIgnoreCase("S")) {
+			    		    Controller.deletarProduto(produtoID);
+			    		} else {
+			    		    System.out.println("\nOperação cancelada!");
+			    		}
+			    }
 			    	
 		}
 
@@ -216,7 +205,7 @@ public class Menu {
 			    		if(produto.isPresent()) {
 
 			    			//Obtem os dados atuais da conta
-			    			int produtoID = produto.get().getProdutoID();
+			    			produtoID = produto.get().getProdutoID();
 			    			String nomeProduto = produto.get().getProduto();
 			    			float preco = produto.get().getPreco();
 			    			
@@ -234,11 +223,11 @@ public class Menu {
 
 			    			// Atualiza o produto ou mantém o valor atual
 			    			System.out.printf("Titular atual: %s"
-			    			+ "%nDigite o novo nome do Produto (Pressione ENTER para manter o nome atual)", produto);
+			    			+ "%nDigite o novo nome do Produto (Pressione ENTER para manter o nome atual)", nomeProduto);
 			    			
 			    			entrada = leia.nextLine();
 
-			    			produto = entrada.isEmpty() ? produto : entrada;
+			    			nomeProduto = entrada.isEmpty() ? nomeProduto : entrada;
 			    //**********************************************************************************			
 			    			
 			    			// Atualiza o valor ou mantém o valor atual

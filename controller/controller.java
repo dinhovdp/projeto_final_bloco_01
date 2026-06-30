@@ -24,6 +24,8 @@ public class Controller implements Repository {
         listaProdutos.add(novoProduto);
         System.out.println("\nO Produto de ID: "
         + novoProduto.getProdutoID() + " foi cadastrado com sucesso!");
+        
+        
     }
 
     @Override
