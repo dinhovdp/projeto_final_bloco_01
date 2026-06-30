@@ -12,7 +12,7 @@ public interface Repository {
     public void cadastrarProduto(Produtos novoProduto);
 
     // Listar todos os Produtos
-    public void listarTodas();
+    public void listarTodos();
 
   
     public void procurarProdutoPorID(int produtoID);

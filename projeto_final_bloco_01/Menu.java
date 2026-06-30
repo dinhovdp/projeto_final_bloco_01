@@ -3,6 +3,7 @@ package projeto_final_bloco_01;
 import java.util.Optional;
 import java.util.Scanner;
 
+import controller.Controller;
 import model.Produtos;
 import util.Cores;
 
@@ -12,6 +13,7 @@ public class Menu {
 	public static final String TEXT_CYAN_BOLD_BRIGHT = "\033[1;96m"; 
 	public static final String ANSI_BLACK_BACKGROUND = "\u001B[40m";
 	public static final String ANSI_BLACK_BACKGROUND_BRIGHT = "\033[0;100m";
+	private static final Controller Controller =  new Controller();
 	public static Scanner leia = new Scanner(System.in);
 	public static void main(String[] args) {
 				
@@ -19,7 +21,7 @@ public class Menu {
 		
 				
 				
-		int opcao;
+		int opcao = 0;
 				
 				//Criar dados de teste
 				//criarProdutoTeste();
@@ -73,10 +75,10 @@ public class Menu {
 							
 							
 					case 2:
-							System.out.println("Listar todos os Produtos\n\n");
-							listarTodas();
-							keyPress();
-							break;
+						   System.out.println("Listar todos os Produtos\n\n");
+		                    listarTodos();
+		                    keyPress();
+		                    break;
 							
 					case 3:
 							System.out.println("Listar Produto por ID - por número\n\n");
@@ -111,7 +113,19 @@ public class Menu {
 
 
 		
+	
+
+
+
+				private static void listarTodos() {
+		// TODO Auto-generated method stub
+		
 	}
+
+
+
+
+
 
 
 
@@ -130,7 +144,8 @@ public class Menu {
 			
 						    
 			    public static void listarProduto() {
-			    	produtoController.listarTodas();
+			    	Controller.listarTodos();
+			    	
 			    }
 			    
 			    
@@ -138,11 +153,11 @@ public class Menu {
 			    public static void cadastrarProduto() {
 
 			        System.out.println("Digite o ID do produto:");
-			        int id = leia.nextInt();
+			        int produtoID = leia.nextInt();
 			        leia.nextLine();
 
 			        System.out.println("Digite o nome do produto:");
-			        String nome = leia.nextLine();
+			        String produto = leia.nextLine();
 
 			        System.out.println("Digite o valor do produto:");
 			        float preco = leia.nextFloat();
@@ -162,7 +177,7 @@ public class Menu {
 						int produtoID = leia.nextInt();
 							leia.nextLine();
 
-								produtoController.procurarProdutoPorID(produtoID);
+								Controller.procurarProdutoPorID(produtoID);
 			    }
 			    
 				public static void deletarProduto() {
@@ -171,7 +186,7 @@ public class Menu {
 					int produtoID = leia.nextInt();
 						leia.nextLine();
 
-			    Optional<Produtos> produto = produtoController.buscarNaCollection(produtoID);
+			    Optional<Produtos> produto = controller.Controller.buscarNaCollection(produtoID);
 
 			    if (produto.isPresent()) {
 
@@ -180,7 +195,7 @@ public class Menu {
 			            produtoID);
 
 			    		if (confirmacao.equalsIgnoreCase("S"))
-			                produtoController.deletar(produtoID);
+			                Controller.deletarProduto(produtoID);
 			            else
 			                System.out.println("\nOperação cancelada!");
 
@@ -196,7 +211,7 @@ public class Menu {
 			    		int produtoID = leia.nextInt();
 			    		leia.nextLine();
 
-			    		Optional<Produtos> produto = produtoController.buscarNaCollection(produtoID);
+			    		Optional<Produtos> produto = controller.Controller.buscarNaCollection(produtoID);
 
 			    		if(produto.isPresent()) {
 
@@ -239,4 +254,4 @@ public class Menu {
 			    		
 			    }
 			    
-		}
+			    	}}
